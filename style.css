@@ -1,0 +1,167 @@
+/* Gaya Global */
+:root{
+  --bg-page: #f7f8fc;
+  --card-bg: #ffffff;
+  --muted: #666;
+  --accent: #2b6cb0;
+  --border: #ddd;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  background: var(--bg-page);
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header */
+#header{
+  background-color: var(--accent);
+  color: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+#header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* Container utama - pakai flexbox, arah column agar rapi dan centered */
+.container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Bagian profil */
+.profil{
+  width: 100%;
+  max-width: 720px;
+  background: var(--card-bg);
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.profil-img{
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 1rem auto;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 10px rgba(43,108,176,0.15);
+}
+
+.profil h2 {
+  margin: 0.25rem 0 0.5rem 0;
+  font-size: 1.25rem;
+}
+
+.deskripsi{
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  padding-top: 0.5rem;
+}
+
+/* Galeri Aktivitas */
+.galeri{
+  width: 100%;
+  max-width: 720px;
+  background: var(--card-bg);
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.galeri h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+/* Kartu aktivitas diatur dengan flexbox (horizontal layout) */
+.kartu-list{
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: space-around; /* space-around otomatis memberi jarak antar kartu */
+  align-items: stretch;
+  flex-wrap: wrap; /* supaya responsive: membungkus ke baris berikutnya jika sempit */
+}
+
+/* Setiap kartu */
+.kartu-aktivitas{
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 1rem;
+  border-radius: 10px;
+  width: calc(33.333% - 0.66rem); /* 3 kartu per baris pada layar besar */
+  min-width: 200px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* Hover effect pada kartu (opsional) */
+.kartu-aktivitas:hover{
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(43,108,176,0.12);
+  border-color: rgba(43,108,176,0.35);
+}
+
+/* Judul kartu & teks */
+.kartu-aktivitas h3{
+  margin: 0;
+  font-size: 1rem;
+}
+.kartu-aktivitas p{
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Footer sederhana */
+.footer{
+  text-align: center;
+  color: var(--muted);
+  padding: 1.2rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Responsiveness */
+@media (max-width: 900px){
+  .kartu-aktivitas{
+    width: calc(50% - 0.5rem); /* 2 per baris */
+  }
+  .container{
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 560px){
+  #header h1 { font-size: 1.2rem; }
+  .kartu-aktivitas{
+    width: 100%; /* 1 per baris pada layar kecil */
+  }
+  .profil-img{
+    width: 120px;
+    height: 120px;
+  }
+}
